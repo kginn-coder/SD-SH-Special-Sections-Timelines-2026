@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Publication Timeline 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fff;color:#111;padding:24px;}
+h1{font-size:20px;font-weight:800;margin-bottom:4px;color:#111;}
+.subtitle{font-size:12px;color:#9ca3af;margin-bottom:20px;}
+.control-group{margin-bottom:8px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;}
+.sl{font-size:11px;color:#6b7280;white-space:nowrap;width:52px;flex-shrink:0;}
+.fb{font-size:11px;padding:3px 10px;border-radius:20px;border:1.5px solid #e5e7eb;background:transparent;color:#6b7280;cursor:pointer;transition:all 0.12s;}
+.fb.on{font-weight:600;color:#fff;border-color:transparent;}
+.zoom-bar{display:flex;align-items:center;gap:6px;margin-bottom:12px;flex-wrap:wrap;}
+.zoom-label{font-size:11px;color:#6b7280;}
+.zoom-btn{font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid #e5e7eb;background:transparent;color:#6b7280;cursor:pointer;}
+.zoom-btn.on{background:#f3f4f6;color:#111;font-weight:600;border-color:#d1d5db;}
+.chart-outer{overflow-x:auto;}
+.chart{min-width:700px;padding-top:6px;}
+.sec-head{font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:#9ca3af;padding:14px 0 6px 0;border-top:1px solid #e5e7eb;margin-top:2px;}
+.sec-head:first-of-type{border-top:none;padding-top:2px;}
+.row{display:flex;align-items:center;margin-bottom:0;border-bottom:1px solid #f3f4f6;padding:10px 0;}
+.rl{width:120px;flex-shrink:0;font-size:12px;font-weight:600;padding-right:14px;line-height:1.3;}
+.rl .concept-tag{font-size:9px;font-weight:500;display:block;opacity:0.7;margin-top:1px;}
+.track{flex:1;position:relative;height:44px;}
+.tt{position:fixed;background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:8px 13px;font-size:12px;color:#111;z-index:999;pointer-events:none;display:none;line-height:1.8;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,0.1);}
+.tt b{font-weight:600;display:block;color:#6b7280;font-size:11px;margin-bottom:2px;}
+.divider{height:1px;background:#e5e7eb;margin:16px 0;}
+</style>
+</head>
+<body>
+<h1>📅 Publication Timeline 2026</h1>
+<p class="subtitle">Summit &amp; Sky-Hi publications — hover any marker for details</p>
+
+<div class="zoom-bar">
+  <span class="zoom-label">Zoom:</span>
+  <button class="zoom-btn on" data-start="5" data-end="11" onclick="setZoom(this)">Jun–Dec</button>
+  <button class="zoom-btn" data-start="5" data-end="7" onclick="setZoom(this)">Jun–Aug</button>
+  <button class="zoom-btn" data-start="7" data-end="9" onclick="setZoom(this)">Aug–Oct</button>
+  <button class="zoom-btn" data-start="9" data-end="11" onclick="setZoom(this)">Oct–Dec</button>
+  <button class="zoom-btn" data-start="6" data-end="9" onclick="setZoom(this)">Jul–Oct</button>
+  <button class="zoom-btn" data-start="7" data-end="11" onclick="setZoom(this)">Aug–Dec</button>
+</div>
+
+<div class="control-group">
+  <span class="sl">Summit</span>
+  <button class="fb on" data-group="pub" data-val="BOS" onclick="tog(this)">Best of Summit</button>
+  <button class="fb on" data-group="pub" data-val="ES" onclick="tog(this)">Explore Summit</button>
+  <button class="fb on" data-group="pub" data-val="POH" onclick="tog(this)">Parade of Homes</button>
+  <button class="fb on" data-group="pub" data-val="SCH-JA" onclick="tog(this)">SCH Jul/Aug</button>
+  <button class="fb on" data-group="pub" data-val="SCH-SO" onclick="tog(this)">SCH Sep/Oct</button>
+  <button class="fb on" data-group="pub" data-val="SCH-ND" onclick="tog(this)">SCH Nov/Dec</button>
+</div>
+<div class="control-group">
+  <span class="sl">Sky-Hi</span>
+  <button class="fb on" data-group="pub" data-val="BOG" onclick="tog(this)">Best of Sky-Hi</button>
+  <button class="fb on" data-group="pub" data-val="BOG_CONCEPT" onclick="tog(this)">↳ Concept (Oct 21)</button>
+  <button class="fb on" data-group="pub" data-val="EG" onclick="tog(this)">Explore Grand</button>
+</div>
+<div class="control-group">
+  <span class="sl">Show</span>
+  <button class="fb on" data-group="type" data-val="votingsales" onclick="tog(this)">Voting sales</button>
+  <button class="fb on" data-group="type" data-val="voting" onclick="tog(this)">Voting</button>
+  <button class="fb on" data-group="type" data-val="winnersales" onclick="tog(this)">Winner sales</button>
+  <button class="fb on" data-group="type" data-val="sales" onclick="tog(this)">Sales window</button>
+  <button class="fb on" data-group="type" data-val="adclose" onclick="tog(this)">Ad close</button>
+  <button class="fb on" data-group="type" data-val="native" onclick="tog(this)">Native close</button>
+  <button class="fb on" data-group="type" data-val="approval" onclick="tog(this)">Ad approval</button>
+  <button class="fb on" data-group="type" data-val="proof" onclick="tog(this)">Final proof</button>
+  <button class="fb on" data-group="type" data-val="ftp" onclick="tog(this)">FTP</button>
+  <button class="fb on" data-group="type" data-val="inhand" onclick="tog(this)">In hand</button>
+  <button class="fb on" data-group="type" data-val="publish" onclick="tog(this)">Publish/Booking</button>
+</div>
+
+<div class="divider"></div>
+<div class="chart-outer"><div class="chart" id="chart"></div></div>
+<div class="tt" id="tt"></div>
+
+<script>
+const PUB_DEFAULTS={BOS:'#1d4ed8',ES:'#0369a1',POH:'#b45309','SCH-JA':'#6d28d9','SCH-SO':'#6d28d9','SCH-ND':'#6d28d9',BOG:'#15803d',BOG_CONCEPT:'#f59e0b',EG:'#0f766e'};
+const TYPE_DEFAULTS={votingsales:'#9ca3af',voting:'#4b5563',winnersales:'#d97706',sales:'#3b82f6',adclose:'#1d4ed8',native:'#7c3aed',approval:'#db2777',proof:'#059669',ftp:'#b45309',inhand:'#0891b2',publish:'#be185d'};
+const PALETTE=['#1d4ed8','#db2777','#d97706','#059669','#7c3aed','#dc2626','#0891b2','#65a30d','#9333ea','#ea580c','#0f766e','#b45309'];
+const TL={adclose:'Ad close',native:'Native close',approval:'Ad approval',proof:'Final proof',ftp:'FTP',voting:'Voting',votingsales:'Voting sales',winnersales:'Winner sales',sales:'Sales window',inhand:'In Hand',publish:'Publish / Booking'};
+const MNAMES=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const EVENTS={BOS:[{type:'votingsales',date:'2026-06-05',salesEnd:'2026-07-17'},{type:'voting',date:'2026-07-17',label:'Voting opens'},{type:'voting',date:'2026-07-31',label:'Voting closes'},{type:'voting',date:'2026-08-03',label:'Winners announced'},{type:'winnersales',date:'2026-08-03',salesEnd:'2026-08-28'},{type:'adclose',date:'2026-08-28'},{type:'approval',date:'2026-09-25'},{type:'proof',date:'2026-09-28'},{type:'ftp',date:'2026-09-29'},{type:'inhand',date:'2026-10-12'},{type:'publish',date:'2026-10-16'}],ES:[{type:'sales',date:'2026-09-01',salesEnd:'2026-10-12'},{type:'native',date:'2026-10-05'},{type:'adclose',date:'2026-10-12'},{type:'approval',date:'2026-10-30'},{type:'proof',date:'2026-11-04'},{type:'ftp',date:'2026-11-09'},{type:'inhand',date:'2026-11-23'},{type:'publish',date:'2026-11-26'}],POH:[{type:'sales',date:'2026-06-19',salesEnd:'2026-07-31'},{type:'adclose',date:'2026-07-31'},{type:'approval',date:'2026-08-14'},{type:'proof',date:'2026-08-20'},{type:'ftp',date:'2026-08-21'},{type:'inhand',date:'2026-09-07'}],'SCH-JA':[{type:'sales',date:'2026-05-14',salesEnd:'2026-06-23'},{type:'native',date:'2026-06-18'},{type:'adclose',date:'2026-06-23'},{type:'approval',date:'2026-07-02'},{type:'proof',date:'2026-07-06'},{type:'ftp',date:'2026-07-08'},{type:'inhand',date:'2026-07-17'}],'SCH-SO':[{type:'sales',date:'2026-07-02',salesEnd:'2026-08-18'},{type:'native',date:'2026-08-13'},{type:'adclose',date:'2026-08-18'},{type:'approval',date:'2026-08-28'},{type:'proof',date:'2026-09-01'},{type:'ftp',date:'2026-09-02'},{type:'inhand',date:'2026-09-11'}],'SCH-ND':[{type:'sales',date:'2026-09-11',salesEnd:'2026-10-20'},{type:'native',date:'2026-10-15'},{type:'adclose',date:'2026-10-20'},{type:'approval',date:'2026-10-30'},{type:'proof',date:'2026-11-02'},{type:'ftp',date:'2026-11-04'},{type:'inhand',date:'2026-11-13'}],BOG:[{type:'votingsales',date:'2026-06-05',salesEnd:'2026-07-17'},{type:'voting',date:'2026-07-17',label:'Voting opens'},{type:'voting',date:'2026-07-31',label:'Voting closes'},{type:'voting',date:'2026-08-03',label:'Winners announced'},{type:'winnersales',date:'2026-08-03',salesEnd:'2026-08-28'},{type:'adclose',date:'2026-08-28'},{type:'approval',date:'2026-09-25'},{type:'proof',date:'2026-09-25'},{type:'ftp',date:'2026-09-29'},{type:'inhand',date:'2026-10-12'},{type:'publish',date:'2026-10-16'}],BOG_CONCEPT:[{type:'votingsales',date:'2026-06-05',salesEnd:'2026-07-17'},{type:'voting',date:'2026-07-17',label:'Voting opens'},{type:'voting',date:'2026-07-31',label:'Voting closes'},{type:'voting',date:'2026-08-03',label:'Winners announced'},{type:'winnersales',date:'2026-08-03',salesEnd:'2026-09-04'},{type:'adclose',date:'2026-09-04'},{type:'approval',date:'2026-10-02'},{type:'proof',date:'2026-10-02'},{type:'ftp',date:'2026-10-06'},{type:'inhand',date:'2026-10-17'},{type:'publish',date:'2026-10-21'}],EG:[{type:'sales',date:'2026-09-14',salesEnd:'2026-10-26'},{type:'native',date:'2026-10-19'},{type:'adclose',date:'2026-10-26'},{type:'approval',date:'2026-11-05'},{type:'proof',date:'2026-11-10'},{type:'ftp',date:'2026-11-11'},{type:'inhand',date:'2026-11-23'},{type:'publish',date:'2026-11-26'}]};
+const LABELS={BOS:'Best of Summit',ES:'Explore Summit',POH:'Parade of Homes','SCH-JA':'SCH Jul/Aug','SCH-SO':'SCH Sep/Oct','SCH-ND':'SCH Nov/Dec',BOG:'Best of Sky-Hi',BOG_CONCEPT:'Best of Sky-Hi',EG:'Explore Grand'};
+const IS_CONCEPT={BOG_CONCEPT:true};
+let zoomStart=5,zoomEnd=11,activePubs=null,activeTypes=null,paletteIdx=0;
+const assignedColors={};
+function setZoom(btn){document.querySelectorAll('.zoom-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');zoomStart=parseInt(btn.dataset.start);zoomEnd=parseInt(btn.dataset.end);render();}
+function getVS(){return new Date(2026,zoomStart,1);}
+function getVE(){return new Date(2026,zoomEnd+1,0);}
+function getSpan(){return getVE()-getVS();}
+function pct(s){return Math.max(0,Math.min(100,((pD(s)-getVS())/getSpan())*100));}
+function inView(s){const d=pD(s);return d>=getVS()&&d<=getVE();}
+function inViewRange(s,e){return pD(s)<=getVE()&&pD(e)>=getVS();}
+function pD(s){const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}
+function fmt(s){return pD(s).toLocaleDateString('en-US',{month:'short',day:'numeric'});}
+function tog(btn){const group=btn.dataset.group,val=btn.dataset.val,isPub=group==='pub';const getA=()=>isPub?activePubs:activeTypes;const setA=(v)=>{if(isPub)activePubs=v;else activeTypes=v;};if(getA()===null){setA(new Set([val]));document.querySelectorAll(`[data-group="${group}"]`).forEach(b=>{if(b.dataset.val===val){b.classList.add('on');const k=isPub?val:'t:'+val;if(!assignedColors[k])assignedColors[k]=PALETTE[paletteIdx++%PALETTE.length];b.style.background=assignedColors[k];b.style.color='#fff';b.style.borderColor='transparent';}else{b.classList.remove('on');b.style.background='';b.style.color='';b.style.borderColor='';}})}else{const a=getA();if(a.has(val)){a.delete(val);btn.classList.remove('on');btn.style.background='';btn.style.color='';btn.style.borderColor='';if(a.size===0){setA(null);document.querySelectorAll(`[data-group="${group}"]`).forEach(b=>{b.classList.add('on');const def=isPub?PUB_DEFAULTS[b.dataset.val]:TYPE_DEFAULTS[b.dataset.val];if(def){b.style.background=def;b.style.color='#fff';b.style.borderColor='transparent';}else{b.style.background='';b.style.color='';b.style.borderColor='';}})};}else{a.add(val);const k=isPub?val:'t:'+val;if(!assignedColors[k])assignedColors[k]=PALETTE[paletteIdx++%PALETTE.length];btn.classList.add('on');btn.style.background=assignedColors[k];btn.style.color='#fff';btn.style.borderColor='transparent';}}render();}
+function isPubOn(k){return activePubs===null||activePubs.has(k);}
+function isTypeOn(t){return activeTypes===null||activeTypes.has(t);}
+function pubColor(k){return activePubs===null?PUB_DEFAULTS[k]:assignedColors[k]||PUB_DEFAULTS[k];}
+function typeColor(t){return activeTypes===null?TYPE_DEFAULTS[t]:assignedColors['t:'+t]||TYPE_DEFAULTS[t];}
+const tt=document.getElementById('tt');
+document.addEventListener('mousemove',e=>{if(tt.style.display==='block'){tt.style.left=(e.clientX+16)+'px';tt.style.top=(e.clientY-10)+'px';}});
+function showTT(html){tt.innerHTML=html;tt.style.display='block';}
+function hideTT(){tt.style.display='none';}
+function buildTrack(key,events,isConcept){const color=pubColor(key);const track=document.createElement('div');track.className='track';const today=new Date();today.setHours(0,0,0,0);const todayP=((today-getVS())/getSpan())*100;for(let mi=zoomStart;mi<=zoomEnd+1;mi++){const mDate=new Date(2026,mi,1);const l=((mDate-getVS())/getSpan())*100;if(l<-1||l>101)continue;const g=document.createElement('div');g.style.cssText=`position:absolute;left:${l}%;top:0;bottom:0;width:1.5px;background:#e5e7eb;z-index:0;`;track.appendChild(g);}const spine=document.createElement('div');if(isConcept){spine.style.cssText=`position:absolute;left:0;right:0;top:50%;height:0;border-top:2.5px dashed ${color};opacity:0.4;transform:translateY(-50%);z-index:1;`;}else{spine.style.cssText=`position:absolute;left:0;right:0;top:50%;height:3px;background:${color};opacity:0.25;transform:translateY(-50%);border-radius:2px;z-index:1;`;}track.appendChild(spine);const BAR_TYPES=['votingsales','winnersales','sales'];events.filter(e=>isTypeOn(e.type)).forEach(ev=>{const tc=typeColor(ev.type);if(BAR_TYPES.includes(ev.type)&&ev.salesEnd){if(!inViewRange(ev.date,ev.salesEnd))return;const l=Math.max(0,pct(ev.date)),r=Math.min(100,pct(ev.salesEnd));const bar=document.createElement('div');let pos='';if(ev.type==='votingsales')pos='top:5px;';else if(ev.type==='winnersales')pos='bottom:5px;';else pos='top:50%;transform:translateY(-50%);';const borderStyle=isConcept?`border:2px dashed ${tc};background:transparent;`:`background:${tc};`;bar.style.cssText=`position:absolute;left:${l}%;width:${r-l}%;${pos}height:13px;${borderStyle}opacity:${isConcept?0.7:0.55};border-radius:5px;z-index:2;cursor:pointer;`;bar.onmouseenter=()=>showTT(`<b>${LABELS[key]}${isConcept?' — Concept':''}</b>${TL[ev.type]}: ${fmt(ev.date)} – ${fmt(ev.salesEnd)}`);bar.onmouseleave=hideTT;track.appendChild(bar);}else if(!BAR_TYPES.includes(ev.type)){if(!inView(ev.date))return;const l=pct(ev.date);const isDiamond=ev.type==='voting';const isSquare=ev.type==='publish'||ev.type==='inhand';const el=document.createElement('div');const sz=isDiamond?12:isSquare?13:15;const br=isDiamond?'2px':isSquare?'3px':'50%';const rot=isDiamond?' rotate(45deg)':'';const dotStyle=isConcept?`background:transparent;border:2.5px dashed ${tc};`:`background:${tc};box-shadow:0 1px 4px rgba(0,0,0,0.18);`;el.style.cssText=`position:absolute;left:${l}%;top:50%;transform:translate(-50%,-50%)${rot};width:${sz}px;height:${sz}px;border-radius:${br};${dotStyle}z-index:4;cursor:pointer;transition:transform 0.12s;`;el.onmouseenter=()=>{el.style.transform=`translate(-50%,-50%)${rot} scale(1.6)`;showTT(`<b>${LABELS[key]}${isConcept?' — Concept':''}</b>${ev.label||TL[ev.type]}: ${fmt(ev.date)}${isConcept?' · Party Oct 21':''}`)};el.onmouseleave=()=>{el.style.transform=`translate(-50%,-50%)${rot}`;hideTT();};track.appendChild(el);}});if(todayP>=0&&todayP<=100){const tl=document.createElement('div');tl.style.cssText=`position:absolute;left:${todayP}%;top:-8px;bottom:-8px;width:2.5px;background:#ef4444;opacity:0.65;border-radius:2px;z-index:5;`;track.appendChild(tl);}return track;}
+function monthAxis(){const ax=document.createElement('div');ax.style.cssText='display:flex;margin-left:120px;padding-bottom:6px;margin-bottom:2px;border-bottom:2px solid #e5e7eb;';for(let mi=zoomStart;mi<=zoomEnd;mi++){const mc=document.createElement('div');mc.style.cssText='flex:1;font-size:11px;color:#111;font-weight:700;';mc.textContent=MNAMES[mi];ax.appendChild(mc);}return ax;}
+function makeRow(key){const isConcept=IS_CONCEPT[key]||false;const row=document.createElement('div');row.className='row';if(isConcept)row.style.background='#fafafa';const rl=document.createElement('div');rl.className='rl';rl.style.color=pubColor(key);rl.innerHTML=LABELS[key]+(isConcept?'<span class="concept-tag">⚡ concept — Oct 21</span>':'');row.appendChild(rl);row.appendChild(buildTrack(key,EVENTS[key]||[],isConcept));return row;}
+function secHead(text){const d=document.createElement('div');d.className='sec-head';d.textContent=text;return d;}
+const SUMMIT_PUBS=['BOS','ES','POH','SCH-JA','SCH-SO','SCH-ND'];
+const SKYHI_PUBS=['BOG','BOG_CONCEPT','EG'];
+function render(){const chart=document.getElementById('chart');chart.innerHTML='';chart.appendChild(monthAxis());const sk=SUMMIT_PUBS.filter(isPubOn);const ghk=SKYHI_PUBS.filter(isPubOn);if(sk.length){chart.appendChild(secHead('Summit'));sk.forEach(k=>chart.appendChild(makeRow(k)));}if(ghk.length){chart.appendChild(secHead('Sky-Hi'));ghk.forEach(k=>chart.appendChild(makeRow(k)));}const bot=document.createElement('div');bot.style.cssText='display:flex;margin-left:120px;padding-top:6px;margin-top:2px;border-top:2px solid #e5e7eb;';for(let mi=zoomStart;mi<=zoomEnd;mi++){const mc=document.createElement('div');mc.style.cssText='flex:1;font-size:11px;color:#111;font-weight:700;';mc.textContent=MNAMES[mi];bot.appendChild(mc);}chart.appendChild(bot);}
+document.querySelectorAll('[data-group="pub"]').forEach(b=>{const c=PUB_DEFAULTS[b.dataset.val];if(c){b.style.background=c;b.style.color='#fff';b.style.borderColor='transparent';}});
+document.querySelectorAll('[data-group="type"]').forEach(b=>{const c=TYPE_DEFAULTS[b.dataset.val];if(c){b.style.background=c;b.style.color='#fff';b.style.borderColor='transparent';}});
+render();
+</script>
+</body>
+</html>
